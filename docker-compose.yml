@@ -1,0 +1,51 @@
+version: "3.8"
+
+networks:
+  labnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+          gateway: 172.20.0.1
+
+services:
+  kali-admin:
+    image: kalilinux/kali-rolling
+    container_name: kali-admin
+    networks:
+      labnet:
+        ipv4_address: 172.20.0.10
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    stdin_open: true
+    tty: true
+    command: /bin/bash
+
+  user1:
+    image: nginx:alpine
+    container_name: user1
+    networks:
+      labnet:
+        ipv4_address: 172.20.0.11
+    ports:
+      - "8081:80"
+
+  user2:
+    image: nginx:alpine
+    container_name: user2
+    networks:
+      labnet:
+        ipv4_address: 172.20.0.12
+    ports:
+      - "8082:80"
+
+  user3:
+    image: nginx:alpine
+    container_name: user3
+    networks:
+      labnet:
+        ipv4_address: 172.20.0.13
+    ports:
+      - "8083:80"
+
